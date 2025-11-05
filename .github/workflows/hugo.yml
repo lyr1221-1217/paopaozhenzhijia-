@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>跑跑镇十周年庆典</title>
+    <style>
+        /* 基础样式 */
+        :root {
+            --primary-color: #FF6B6B;
+            --secondary-color: #4ECDC4;
+            --accent-color: #FFD166;
+            --dark-color: #1A535C;
+            --light-color: #F7FFF7;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        /* 导航样式 */
+        nav {
+            background-color: var(--dark-color);
+            border-radius: 10px;
+            margin: 20px 0;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links li {
+            margin: 0 10px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* 内容区域样式 */
+        .section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            scroll-margin-top: 80px;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+        
+        /* 游戏区域样式 */
+        .game-container {
+            background-color: #f0f8ff;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .game-board {
+            width: 100%;
+            height: 400px;
+            background-color: #e6f7ff;
+            border: 2px dashed var(--secondary-color);
+            border-radius: 10px;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .character {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+            user-select: none;
+        }
+        
+        .character:hover {
+            transform: scale(1.1);
+        }
+        
+        /* 绘画区域样式 */
+        .drawing-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .canvas-container {
+            border: 2px solid var(--dark-color);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background-color: white;
+        }
+        
+        #drawing-canvas {
+            background-color: white;
+            cursor: crosshair;
+            display: block;
+        }
+        
+        .drawing-tools {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .tool-btn {
+            padding: 8px 15px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .tool-btn:hover {
+            background-color: var(--dark-color);
+        }
+        
+        .color-picker {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .color-option.active {
+            border-color: var(--dark-color);
+        }
+        
+        /* 表单样式 */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--dark-color);
+        }
+        
+        /* 商品展示样式 */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 200px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .product-price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        
+        /* 祝福墙样式 */
+        .blessings {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .blessing-card {
+            background-color: #fff9e6;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--accent-color);
+        }
+        
+        .blessing-text {
+            margin-bottom: 15px;
+        }
+        
+        .blessing-author {
+            text-align: right;
+            color: #666;
+            font-style: italic;
+        }
+        
+        /* 音乐播放器样式 */
+        .music-player {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .music-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .lyrics {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-links li {
+                margin: 5px 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .game-board {
+                height: 300px;
+            }
+            
+            .character {
+                width: 60px;
+                height: 60px;
+            }
+            
+            #drawing-canvas {
+                width: 100%;
+                height: auto;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* 弹窗样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .modal h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .close-modal {
+            margin-top: 20px;
+            background-color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部区域 -->
+    <header>
+        <div class="container">
+            <h1 class="logo floating">跑跑镇十周年庆典</h1>
+            <p class="subtitle">碰撞出奇妙火花，奔跑向美好未来！</p>
+        </div>
+    </header>
+
+    <!-- 导航区域 -->
+    <nav>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#game">碰撞游戏</a></li>
+                <li><a href="#drawing">绘画大赛</a></li>
+                <li><a href="#stories">故事分享</a></li>
+                <li><a href="#blessings">祝福墙</a></li>
+                <li><a href="#products">周边商品</a></li>
+                <li><a href="#music">跑跑镇歌曲</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <div class="container">
+        <!-- 首页 -->
+        <section id="home" class="section">
+            <h2 class="section-title">欢迎来到跑跑镇十周年庆典</h2>
+            <p>跑跑镇已经陪伴大家走过了精彩的十年！在这个特别的日子里，我们准备了许多有趣的活动和惊喜，邀请大家一起庆祝这个属于我们所有人的节日。</p>
+            <p>在这里，你可以体验奇妙的碰撞游戏，参加绘画大赛，分享你和跑跑镇的故事，送上真挚的祝福，购买精美的周边商品，还能欣赏跑跑镇的专属歌曲！</p>
+            <p>让我们一起回顾过去十年的美好时光，期待更多精彩的碰撞与相遇！</p>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <img src="https://via.placeholder.com/800x400?text=跑跑镇十周年庆典" alt="跑跑镇十周年庆典" style="max-width: 100%; border-radius: 10px;">
+            </div>
+        </section>
+
+        <!-- 碰撞游戏 -->
+        <section id="game" class="section">
+            <h2 class="section-title">碰撞游戏</h2>
+            <div class="game-container">
+                <p>拖动两个角色碰撞在一起，看看会创造出什么奇妙的新事物！</p>
+                <div class="game-board" id="game-board">
+                    <!-- 游戏角色将通过JS动态生成 -->
+                </div>
+                <button class="btn" id="reset-game">重新开始游戏</button>
+            </div>
+        </section>
+
+        <!-- 绘画大赛 -->
+        <section id="drawing" class="section">
+            <h2 class="section-title">绘画大赛</h2>
+            <div class="drawing-container">
+                <p>发挥你的创意，画出你心中的跑跑镇！优秀作品将有机会获得精美奖品。</p>
+                <div class="canvas-container">
+                    <canvas id="drawing-canvas" width="800" height="500"></canvas>
+                </div>
+                <div class="drawing-tools">
+                    <div class="color-picker">
+                        <div class="color-option active" style="background-color: #000000;" data-color="#000000"></div>
+                        <div class="color-option" style="background-color: #FF0000;" data-color="#FF0000"></div>
+                        <div class="color-option" style="background-color: #0000FF;" data-color="#0000FF"></div>
+                        <div class="color-option" style="background-color: #008000;" data-color="#008000"></div>
+                        <div class="color-option" style="background-color: #FFFF00;" data-color="#FFFF00"></div>
+                        <div class="color-option" style="background-color: #FFA500;" data-color="#FFA500"></div>
+                        <div class="color-option" style="background-color: #800080;" data-color="#800080"></div>
+                    </div>
+                    <button class="tool-btn" id="clear-canvas">清空画布</button>
+                    <button class="tool-btn" id="save-drawing">保存作品</button>
+                    <button class="tool-btn" id="submit-drawing">提交作品</button>
+                </div>
+                <div class="form-group">
+                    <label for="drawer-name">作者姓名</label>
+                    <input type="text" id="drawer-name" class="form-control" placeholder="请输入您的姓名">
+                </div>
+                <div class="form-group">
+                    <label for="drawing-title">作品标题</label>
+                    <input type="text" id="drawing-title" class="form-control" placeholder="请为您的作品命名">
+                </div>
+            </div>
+        </section>
+
+        <!-- 故事分享 -->
+        <section id="stories" class="section">
+            <h2 class="section-title">我和跑跑镇的故事</h2>
+            <p>分享你和跑跑镇之间的美好回忆，让我们一起珍藏这些珍贵的瞬间！</p>
+            <div class="form-group">
+                <label for="story-title">故事标题</label>
+                <input type="text" id="story-title" class="form-control" placeholder="请为您的故事命名">
+            </div>
+            <div class="form-group">
+                <label for="story-author">作者</label>
+                <input type="text" id="story-author" class="form-control" placeholder="请输入您的姓名">
+            </div>
+            <div class="form-group">
+                <label for="story-content">故事内容</label>
+                <textarea id="story-content" class="form-control" placeholder="请分享您和跑跑镇的故事..."></textarea>
+            </div>
+            <button class="btn" id="submit-story">提交故事</button>
+        </section>
+
+        <!-- 祝福墙 -->
+        <section id="blessings" class="section">
+            <h2 class="section-title">祝福墙</h2>
+            <p>写下您对跑跑镇的祝福，让我们一起为跑跑镇的未来加油！</p>
+            <div class="form-group">
+                <label for="blessing-author">您的姓名</label>
+                <input type="text" id="blessing-author" class="form-control" placeholder="请输入您的姓名（可选）">
+            </div>
+            <div class="form-group">
+                <label for="blessing-content">祝福内容</label>
+                <textarea id="blessing-content" class="form-control" placeholder="请写下您对跑跑镇的祝福..."></textarea>
+            </div>
+            <button class="btn" id="submit-blessing">提交祝福</button>
+            
+            <div class="blessings" id="blessings-container">
+                <!-- 祝福卡片将通过JS动态生成 -->
+                <div class="blessing-card">
+                    <p class="blessing-text">祝跑跑镇十周年快乐！希望跑跑镇能继续创造更多精彩的故事！</p>
+                    <p class="blessing-author">—— 小读者明明</p>
+                </div>
+                <div class="blessing-card">
+                    <p class="blessing-text">跑跑镇陪伴了我的童年，现在我也给我的孩子讲跑跑镇的故事，希望这份快乐能一直传递下去！</p>
+                    <p class="blessing-author">—— 忠实粉丝</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 商品售卖 -->
+        <section id="products" class="section">
+            <h2 class="section-title">跑跑镇周边商品</h2>
+            <p>收藏跑跑镇的精美周边，让跑跑镇的快乐时刻陪伴您！</p>
+            <div class="products">
+                <!-- 商品卡片将通过JS动态生成 -->
+                <div class="product-card">
+                    <div class="product-img">商品图片</div>
+                    <div class="product-info">
+                        <h3 class="product-title">跑跑镇绘本合集</h3>
+                        <p class="product-price">¥98.00</p>
+                        <button class="btn">立即购买</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">商品图片</div>
+                    <div class="product-info">
+                        <h3 class="product-title">跑跑镇角色玩偶</h3>
+                        <p class="product-price">¥68.00</p>
+                        <button class="btn">立即购买</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">商品图片</div>
+                    <div class="product-info">
+                        <h3 class="product-title">跑跑镇T恤</h3>
+                        <p class="product-price">¥88.00</p>
+                        <button class="btn">立即购买</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 歌曲页面 -->
+        <section id="music" class="section">
+            <h2 class="section-title">跑跑镇歌曲</h2>
+            <p>欣赏跑跑镇的专属歌曲，让美妙的旋律带您进入跑跑镇的奇妙世界！</p>
+            <div class="music-player">
+                <div class="form-group">
+                    <label for="music-select">选择歌曲</label>
+                    <select id="music-select" class="form-control">
+                        <option value="song1">跑跑镇主题曲</option>
+                        <option value="song2">碰撞之歌</option>
+                        <option value="song3">奔跑的快乐</option>
+                    </select>
+                </div>
+                <div class="music-controls">
+                    <button class="btn" id="play-music">播放</button>
+                    <button class="btn" id="pause-music">暂停</button>
+                </div>
+                <div class="lyrics">
+                    <h3>歌词</h3>
+                    <p>跑跑镇，奇妙的地方，</p>
+                    <p>每一次碰撞都带来惊喜，</p>
+                    <p>奔跑吧，跳跃吧，</p>
+                    <p>在这个充满想象的世界里！</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <p>© 2023 跑跑镇十周年庆典 | 保留所有权利</p>
+            <p>联系我们: contact@paopaozhen.com</p>
+        </div>
+    </footer>
+
+    <!-- 弹窗 -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <h3>提交成功！</h3>
+            <p id="modal-message">感谢您的参与！</p>
+            <button class="btn close-modal" id="close-modal">关闭</button>
+        </div>
+    </div>
+
+    <script>
+        // 碰撞游戏逻辑
+        document.addEventListener('DOMContentLoaded', function() {
+            // 游戏初始化
+            const gameBoard = document.getElementById('game-board');
+            const resetButton = document.getElementById('reset-game');
+            
+            // 游戏角色数据
+            const characters = [
+                { name: '小猫', color: '#FF6B6B' },
+                { name: '小鱼', color: '#4ECDC4' },
+                { name: '小鸟', color: '#FFD166' },
+                { name: '小树', color: '#1A535C' }
+            ];
+            
+            // 创建游戏角色
+            function createCharacters() {
+                gameBoard.innerHTML = '';
+                
+                characters.forEach((char, index) => {
+                    const character = document.createElement('div');
+                    character.className = 'character';
+                    character.textContent = char.name;
+                    character.style.backgroundColor = char.color;
+                    
+                    // 随机位置
+                    const maxX = gameBoard.offsetWidth - 80;
+                    const maxY = gameBoard.offsetHeight - 80;
+                    character.style.left = Math.random() * maxX + 'px';
+                    character.style.top = Math.random() * maxY + 'px';
+                    
+                    // 添加拖拽功能
+                    character.draggable = true;
+                    
+                    character.addEventListener('dragstart', function(e) {
+                        e.dataTransfer.setData('text/plain', index);
+                    });
+                    
+                    character.addEventListener('dragover', function(e) {
+                        e.preventDefault();
+                    });
+                    
+                    character.addEventListener('drop', function(e) {
+                        e.preventDefault();
+                        const sourceIndex = e.dataTransfer.getData('text/plain');
+                        const sourceChar = characters[sourceIndex];
+                        const targetChar = characters[index];
+                        
+                        if (sourceIndex != index) {
+                            // 碰撞效果
+                            showModal(`碰撞成功！${sourceChar.name} + ${targetChar.name} = 奇妙的${sourceChar.name + targetChar.name}！`);
+                        }
+                    });
+                    
+                    gameBoard.appendChild(character);
+                });
+            }
+            
+            // 初始化游戏
+            createCharacters();
+            
+            // 重置游戏
+            resetButton.addEventListener('click', createCharacters);
+            
+            // 绘画功能
+            const canvas = document.getElementById('drawing-canvas');
+            const ctx = canvas.getContext('2d');
+            const colorOptions = document.querySelectorAll('.color-option');
+            const clearButton = document.getElementById('clear-canvas');
+            const saveButton = document.getElementById('save-drawing');
+            const submitButton = document.getElementById('submit-drawing');
+            
+            let isDrawing = false;
+            let lastX = 0;
+            let lastY = 0;
+            let currentColor = '#000000';
+            let lineWidth = 5;
+            
+            // 设置画布背景为白色
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // 开始绘画
+            function startDrawing(e) {
+                isDrawing = true;
+                [lastX, lastY] = [e.offsetX, e.offsetY];
+            }
+            
+            // 绘画中
+            function draw(e) {
+                if (!isDrawing) return;
+                
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(e.offsetX, e.offsetY);
+                ctx.strokeStyle = currentColor;
+                ctx.lineWidth = lineWidth;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.stroke();
+                
+                [lastX, lastY] = [e.offsetX, e.offsetY];
+            }
+            
+            // 结束绘画
+            function stopDrawing() {
+                isDrawing = false;
+            }
+            
+            // 鼠标事件
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+            
+            // 触摸事件（移动设备支持）
+            canvas.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const rect = canvas.getBoundingClientRect();
+                const mouseEvent = new MouseEvent('mousedown', {
+                    clientX: touch.clientX,
+                    clientY: touch.clientY
+                });
+                canvas.dispatchEvent(mouseEvent);
+            });
+            
+            canvas.addEventListener('touchmove', function(e) {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const rect = canvas.getBoundingClientRect();
+                const mouseEvent = new MouseEvent('mousemove', {
+                    clientX: touch.clientX,
+                    clientY: touch.clientY
+                });
+                canvas.dispatchEvent(mouseEvent);
+            });
+            
+            canvas.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                const mouseEvent = new MouseEvent('mouseup', {});
+                canvas.dispatchEvent(mouseEvent);
+            });
+            
+            // 颜色选择
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    colorOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    currentColor = this.getAttribute('data-color');
+                });
+            });
+            
+            // 清空画布
+            clearButton.addEventListener('click', function() {
+                ctx.fillStyle = 'white';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            });
+            
+            // 保存作品
+            saveButton.addEventListener('click', function() {
+                const image = canvas.toDataURL('image/png');
+                const link = document.createElement('a');
+                link.download = '跑跑镇绘画作品.png';
+                link.href = image;
+                link.click();
+            });
+            
+            // 提交作品
+            submitButton.addEventListener('click', function() {
+                const name = document.getElementById('drawer-name').value;
+                const title = document.getElementById('drawing-title').value;
+                
+                if (!name || !title) {
+                    showModal('请填写作者姓名和作品标题！');
+                    return;
+                }
+                
+                showModal(`作品"${title}"提交成功！感谢${name}的参与！`);
+                // 在实际应用中，这里应该将作品数据发送到服务器
+            });
+            
+            // 故事提交
+            document.getElementById('submit-story').addEventListener('click', function() {
+                const title = document.getElementById('story-title').value;
+                const author = document.getElementById('story-author').value;
+                const content = document.getElementById('story-content').value;
+                
+                if (!title || !content) {
+                    showModal('请填写故事标题和内容！');
+                    return;
+                }
+                
+                showModal(`故事"${title}"提交成功！感谢${author || '匿名'}的分享！`);
+                // 在实际应用中，这里应该将故事数据发送到服务器
+            });
+            
+            // 祝福提交
+            document.getElementById('submit-blessing').addEventListener('click', function() {
+                const author = document.getElementById('blessing-author').value;
+                const content = document.getElementById('blessing-content').value;
+                
+                if (!content) {
+                    showModal('请填写祝福内容！');
+                    return;
+                }
+                
+                // 创建新的祝福卡片
+                const blessingsContainer = document.getElementById('blessings-container');
+                const newBlessing = document.createElement('div');
+                newBlessing.className = 'blessing-card';
+                newBlessing.innerHTML = `
+                    <p class="blessing-text">${content}</p>
+                    <p class="blessing-author">—— ${author || '匿名'}</p>
+                `;
+                
+                blessingsContainer.prepend(newBlessing);
+                
+                // 清空表单
+                document.getElementById('blessing-content').value = '';
+                document.getElementById('blessing-author').value = '';
+                
+                showModal('祝福提交成功！');
+            });
+            
+            // 音乐播放控制
+            const playButton = document.getElementById('play-music');
+            const pauseButton = document.getElementById('pause-music');
+            
+            // 在实际应用中，这里应该连接真实的音频文件
+            playButton.addEventListener('click', function() {
+                showModal('开始播放跑跑镇歌曲！');
+            });
+            
+            pauseButton.addEventListener('click', function() {
+                showModal('暂停播放');
+            });
+            
+            // 弹窗控制
+            const modal = document.getElementById('success-modal');
+            const modalMessage = document.getElementById('modal-message');
+            const closeModalBtn = document.getElementById('close-modal');
+            
+            function showModal(message) {
+                modalMessage.textContent = message;
+                modal.style.display = 'flex';
+            }
+            
+            closeModalBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+            
+            // 点击弹窗外部关闭
+            window.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // 平滑滚动导航
+            document.querySelectorAll('.nav-links a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
